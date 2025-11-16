@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invitación - 40 Años de Bruce cueva</title>
+    <!-- UIkit CSS -->
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Fuentes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Delius&family=Great+Vibes&family=Meow+Script&family=MonteCarlo&family=Parisienne&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+
+
+</head>
+
+<body>
+
+    <!-- Modal de bienvenida -->
+    <div id="modal-invitacion" class="modal" data-modal="welcome">
+        <h2>Estás invitado</h2>
+        <p>Una celebración muy especial te espera</p>
+        <img src="lineas.svg" class="lineas" alt="">
+        <img src="nombres.svg" class="nombre" alt="">
+        <br>
+        <br>
+        <button id="btn-ver-invitacion"><img src="cartas.png" class="carta" alt=""></button>
+
+    </div>
+
+    <!-- Lightbox para efecto fade -->
+    <div class="lightbox" id="fade-lightbox"></div>
+
+    <!-- Modal de Yape -->
+    <div id="modal-yape" class="modal-yape" data-modal="yape" style="display: none;">
+        <div class="modal-yape-content">
+            <div class="modal-yape-header">
+                <button id="cerrar-modal-yape" class="cerrar-modal">&times;</button>
+            </div>
+            <div class="modal-yape-body">
+                <p class="mensaje-yape">
+                    Tu presencia es el mejor regalo, pero si deseas tener un detalle conmigo, te comparto estas
+                    opciones:
+                </p>
+                <div class="qr-container">
+                    <p class="qr-titulo"><strong>Yape:</strong></p>
+                    <img src="yape.jpg" alt="Código QR Yape" class="qr-yape">
+                    <p class="qr-texto">Escanea el código con tu app Yape</p>
+                </div>
+                <div class="datos-bancarios">
+                    <p><strong>Cuenta:</strong> 19100175363033</p>
+                    <p><strong>CCI:</strong> 00219110017536303351</p>
+                </div>
+                <div class="mensaje-final">
+                    <p>¡Gracias por ser parte de esta celebración especial! 🥳</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contenido">
+        <!-- SALUDO -->
+        <section saludo class="saludo">
+
+            <!-- Con imagen de textura -->
+            <!--h1 id="gold-text">40 Años</h1-->
+            <img src="doa.png" alt="Bruce cueva" class="animate terno" data-swiper-parallax="-600">
+            <div class="info">
+                <!-- Solo con degradado -->
+                <h1 class="gold-text animate-in" style="
+    margin-top: -80px;
+">Bruce cueva</h1>
+
+                <p style=" font-size: 13px;
+    font-family: 'parrafo';
+    text-transform: uppercase;">Te invito a celebrar mi cumpleaños</p>
+
+
+
+                <!--h3>Mi cumpleaños</h3-->
+                <!-- <img src="50.png" alt="40 Años" class="cincuenta"> -->
+
+                <div class="fechacruz">
+                    <div class="dia">VIERNES</div>
+                    <div class="g3">
+                        <div class="item">NOVIEMBRE</div>
+                        <p class="d2">29</p>
+                        <div class="item">9:00 a.m</div>
+                    </div>
+                </div>
+                <p>LUGAR: TAMBO DE LA<br> PLAZA DE ARMAS<br>
+                    DE PUCUSANA</p>
+
+                <ul class="r3">
+                    <li id="lluvia-sobres-btns" style="cursor: pointer;">
+                        <img src="c.svg" alt="">
+                        <p>lluvia de sobres</p>
+                    </li>
+                    <li>
+                        <img src="codes.svg" alt="">
+                        <p>Vestimenta casual</p>
+                    </li>
+                </ul>
+                <br>
+                <ul class="links">
+                    <li><a href="https://maps.app.goo.gl/M456avcGjX8ig3rt9" target="_blank">Ver ubicación</a></li>
+                    <li><a href="https://wa.me/51950745754?text=Hola%20Tito!%20Confirmo%20mi%20asistencia%20a%20tu%20celebración%20de%2040%20años%20el%2029%20de%20noviembre.%20¡Nos%20vemos%20ahí!"
+                            target="_blank">Confirmar asistencia</a></li>
+                </ul>
+                <br>
+
+                <P class="nofaltes" style="font-family: 'Courier New', Courier, monospace;">¡Te esperamos!</P>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- Reproductor de música -->
+    <div class="player" role="region" style="display: none;" aria-label="Reproductor de música">
+        <audio id="audio" preload="metadata">
+            <source src="musica.mp3" type="audio/mp3">
+            Tu navegador no soporta el elemento de audio.
+        </audio>
+        <button id="playPause" aria-label="Reproducir" title="Reproducir">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+                <path d="M8 5v14l11-7L8 5z" fill="currentColor" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+
+
+        // Reproductor de música
+        const audio = document.getElementById('audio');
+        const btn = document.getElementById('playPause');
+
+        const playSVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7L8 5z" fill="currentColor"/></svg>`;
+        const pauseSVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>`;
+
+        btn.innerHTML = playSVG;
+
+        btn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                btn.innerHTML = pauseSVG;
+                btn.setAttribute('aria-label', 'Pausar');
+            } else {
+                audio.pause();
+                btn.innerHTML = playSVG;
+                btn.setAttribute('aria-label', 'Reproducir');
+            }
+        });
+
+        // Modal de bienvenida con efecto fade
+        const modal = document.getElementById('modal-invitacion');
+        const btnVer = document.getElementById('btn-ver-invitacion');
+        const fadeLightbox = document.getElementById('fade-lightbox');
+
+        // Función para activar efecto fade al cerrar modal de bienvenida
+        function cerrarModalBienvenida() {
+            // Activar lightbox fade
+            fadeLightbox.classList.add('fade-opening');
+
+            // Después del efecto fade, ocultar modal
+            setTimeout(() => {
+                modal.classList.add('closing');
+
+                setTimeout(() => {
+                    modal.style.display = 'none';
+
+                    // Mostrar y animar el contenido principal
+                    mostrarContenidoAnimado();
+
+                    // Cerrar lightbox
+                    setTimeout(() => {
+                        fadeLightbox.classList.remove('fade-opening');
+                        fadeLightbox.classList.add('fade-closing');
+
+                        setTimeout(() => {
+                            fadeLightbox.classList.remove('fade-closing');
+                        }, 600);
+                    }, 300);
+
+                }, 500);
+            }, 300); // Tiempo más corto para el fade
+        }
+
+        // Función para animar el contenido principal paso a paso
+        function mostrarContenidoAnimado() {
+            const contenido = document.getElementById('contenido');
+
+            // Elementos que se van a animar en orden específico
+            const elementosAnimacion = [
+                { selector: '.terno', delay: 500 },
+                { selector: '.saludo h1', delay: 800 },
+                { selector: '.saludo .info > p:first-of-type', delay: 1100 },
+                { selector: '.fechacruz', delay: 1400 },
+                { selector: '.fechacruz .dia', delay: 1600 },
+                { selector: '.fechacruz .g3 .item:first-child', delay: 1700 },
+                { selector: '.fechacruz .g3 .d2', delay: 1800 },
+                { selector: '.fechacruz .g3 .item:last-child', delay: 1900 },
+                { selector: '.saludo .info > p:nth-of-type(2)', delay: 2100 },
+                { selector: '.r3', delay: 2400 },
+                { selector: '.r3 li:first-child', delay: 2600 },
+                { selector: '.r3 li:first-child img', delay: 2700 },
+                { selector: '.r3 li:first-child p', delay: 2800 },
+                { selector: '.r3 li:last-child', delay: 2900 },
+                { selector: '.r3 li:last-child img', delay: 3000 },
+                { selector: '.r3 li:last-child p', delay: 3100 },
+                { selector: '.links', delay: 3400 },
+                { selector: '.links li:first-child', delay: 3600 },
+                { selector: '.links li:last-child', delay: 3800 },
+                { selector: '.nofaltes', delay: 4100 }
+            ];
+
+            // Mostrar el contenedor principal primero
+            setTimeout(() => {
+                contenido.classList.add('contenido-visible');
+            }, 200);
+
+            // Animar cada elemento en secuencia
+            elementosAnimacion.forEach((item) => {
+                setTimeout(() => {
+                    const elemento = document.querySelector(item.selector);
+                    if (elemento) {
+                        elemento.classList.add('animate-in');
+                        console.log(`Animando: ${item.selector}`); // Para debug
+                    } else {
+                        console.log(`No encontrado: ${item.selector}`); // Para debug
+                    }
+                }, item.delay);
+            });
+
+            // Mostrar y animar el reproductor al final
+
+        }
+
+        btnVer.addEventListener('click', function () {
+            cerrarModalBienvenida();
+
+            // Iniciar música automáticamente
+            audio.play().then(() => {
+                btn.innerHTML = pauseSVG;
+                btn.setAttribute('aria-label', 'Pausar');
+            }).catch(() => {
+                console.log('Autoplay bloqueado por el navegador');
+            });
+        });
+
+        // Modal de Yape con efecto fade
+        const modalYape = document.getElementById('modal-yape');
+        const btnLluviaSobres = document.getElementById('lluvia-sobres-btn');
+        const btnCerrarYape = document.getElementById('cerrar-modal-yape');
+
+        // Función para abrir modal Yape con efecto fade
+        function abrirModalYape() {
+            // Activar lightbox fade
+            fadeLightbox.classList.add('fade-opening');
+
+            // Después del efecto fade, mostrar modal
+            setTimeout(() => {
+                modalYape.style.display = 'flex';
+                setTimeout(() => {
+                    modalYape.classList.add('show');
+                }, 10);
+
+                // Cerrar lightbox
+                setTimeout(() => {
+                    fadeLightbox.classList.remove('fade-opening');
+                    fadeLightbox.classList.add('fade-closing');
+
+                    setTimeout(() => {
+                        fadeLightbox.classList.remove('fade-closing');
+                    }, 600);
+                }, 200);
+            }, 300); // Tiempo más corto para el fade
+        }
+
+        // Función para cerrar modal Yape con efecto fade
+        function cerrarModalYape() {
+            // Activar lightbox fade
+            fadeLightbox.classList.add('fade-opening');
+
+            // Después del efecto fade, ocultar modal
+            setTimeout(() => {
+                modalYape.classList.remove('show');
+                modalYape.classList.add('closing');
+
+                setTimeout(() => {
+                    modalYape.style.display = 'none';
+                    modalYape.classList.remove('closing');
+
+                    // Cerrar lightbox
+                    setTimeout(() => {
+                        fadeLightbox.classList.remove('fade-opening');
+                        fadeLightbox.classList.add('fade-closing');
+
+                        setTimeout(() => {
+                            fadeLightbox.classList.remove('fade-closing');
+                        }, 600);
+                    }, 200);
+                }, 400);
+            }, 300); // Tiempo más corto para el fade
+        }
+
+        btnLluviaSobres.addEventListener('click', abrirModalYape);
+        btnCerrarYape.addEventListener('click', cerrarModalYape);
+
+        // Cerrar modal al hacer clic fuera del contenido
+        modalYape.addEventListener('click', function (e) {
+            if (e.target === modalYape) {
+                cerrarModalYape();
+            }
+        });
+
+        // Cerrar modales con tecla Escape
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                // Cerrar modal de Yape si está abierto
+                if (modalYape.classList.contains('show')) {
+                    cerrarModalYape();
+                }
+                // Cerrar modal de bienvenida si está visible
+                else if (modal.style.display !== 'none' && !modal.classList.contains('closing')) {
+                    cerrarModalBienvenida();
+                }
+            }
+        });
+
+        // Cuenta regresiva
+        function updateCountdown() {
+            // Fecha del evento: 29 de noviembre de 2025 a las 9:00 AM
+            const eventDate = new Date('2025-11-29T09:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            // Calcular tiempo restante
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Actualizar elementos
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+            // Si la cuenta regresiva terminó
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.querySelector('.countdown-container').innerHTML = '<p style="color: #af9473; font-size: 18px; font-weight: bold;">¡Es hoy!</p>';
+            }
+        }
+
+        // Actualizar cada segundo
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown(); // Llamar inmediatamente
+    </script>
+</body>
+</body>
+
+</html>
